@@ -9,11 +9,11 @@ function Timer({ timeLeft, setTimeLeft, autoSubmit }) {
     }
 
     const timer = setInterval(() => {
-      setTimeLeft(prev => prev - 1);
+      setTimeLeft((prev) => prev - 1);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft]);
+  }, [timeLeft, autoSubmit, setTimeLeft]);
 
   return <h3 style={{ color: "red" }}>Time Left: {timeLeft}s</h3>;
 }
